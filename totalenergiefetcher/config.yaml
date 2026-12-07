@@ -1,0 +1,25 @@
+name: TotalEnergieFetcher
+version: "0.1.0"
+slug: totalenergiefetcher
+description: Import des consommations gaz et électricité TotalEnergies
+arch:
+  - amd64
+  - aarch64
+image: ghcr.io/philfer/totalenergiefetcher
+startup: application
+boot: auto
+homeassistant_api: true
+map:
+  - share:rw
+options:
+  mode: import
+  capture_file: /share/totalenergie/capture.json
+  session_file: /share/totalenergie/session.json
+  sync_interval: 24
+  log_level: info
+schema:
+  mode: list(import|http|both)
+  capture_file: str
+  session_file: str
+  sync_interval: int(1,168)
+  log_level: list(info|debug)
