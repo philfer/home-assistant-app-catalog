@@ -1,0 +1,29 @@
+name: EdfFetcher
+version: "0.1.0"
+slug: edffetcher
+description: Synchronisation EDF et statistiques Home Assistant
+arch:
+  - amd64
+  - aarch64
+image: ghcr.io/philfer/edffetcher
+startup: application
+boot: auto
+homeassistant_api: true
+options:
+  username: ""
+  password: ""
+  token: ""
+  person_id: ""
+  site_id: ""
+  sync_interval: 24
+  history_days: 365
+  log_level: info
+schema:
+  username: str
+  password: password
+  token: password
+  person_id: str
+  site_id: str
+  sync_interval: int(1,168)
+  history_days: int(1,730)
+  log_level: list(info|debug)
